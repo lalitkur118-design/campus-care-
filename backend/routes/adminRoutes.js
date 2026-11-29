@@ -1,0 +1,21 @@
+import { Router } from 'express';
+import { protect } from '../middleware/authMiddleware.js';
+import { requireAdmin } from '../middleware/adminMiddleware.js';
+import { body, validate, idParam } from '../lib/http.js';
+import { listRequests, registrationStats } from '../controllers/registrationController.js';
+import { adminStats, analytics, exportComplaints } from '../controllers/statsController.js';
+import { createDepartment, updateDepartment, listAuditLogs, listDeliveries, retryDeliveries } from '../controllers/adminController.js';
+
+const router = Router();
+router.use(protect, requireAdmin);
+router.get('/stats', adminStats);
+router.get('/analytics', analytics);
+router.get('/reports/complaints.csv', exportComplaints);
+router.get('/registrations/stats', registrationStats);
+router.get('/registrations', listRequests);
+router.post('/departments', validate(body('name').isString().trim().isLength({ min: 2, max: 120 }), body('description').optional().isString().isLength({ max: 500 })), createDepartment);
+router.put('/departments/:id', validate(idParam(), body('name').optional().isString().trim().isLength({ min: 2, max: 120 }), body('description').optional().isString().isLength({ max: 500 }), body('isActive').optional().isBoolean()), updateDepartment);
+router.get('/audit-logs', listAuditLogs);
+router.get('/notification-deliveries', listDeliveries);
+router.post('/notification-deliveries/retry', retryDeliveries);
+export default router;

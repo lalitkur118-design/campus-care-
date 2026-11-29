@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #007bff;
+  --color-primary-700: #0069d9;
+  --color-primary-800: #0056b3;
+  --color-primary-900: #004088;
+  --color-primary-950: #002a5c;
+
+  --color-cyan-50: #ecfeff;
+  --color-cyan-100: #cffafe;
+  --color-cyan-200: #a5f3fc;
+  --color-cyan-300: #67e8f9;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #00b4d8;
+  --color-cyan-600: #0096c7;
+  --color-cyan-700: #00779b;
+
+  --color-water-500: #0077b6;
+  --color-food-500: #e63946;
+  --color-elec-500: #f4a261;
+  --color-main-500: #2a9d8f;
+
+  --color-success-50: #f0fdf4;
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+  --color-success-700: #15803d;
+
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-400: #fbbf24;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+
+  --color-danger-50: #fef2f2;
+  --color-danger-100: #fee2e2;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+
+  --color-info-50: #ecfeff;
+  --color-info-500: #06b6d4;
+  --color-info-600: #0891b2;
+
+  --color-surface: #ffffff;
+
+  --color-ink-50: #f5f7fa;
+  --color-ink-100: #eef2f7;
+  --color-ink-200: #e2e8f0;
+  --color-ink-300: #cbd5e1;
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #64748b;
+  --color-ink-600: #475569;
+  --color-ink-700: #334155;
+  --color-ink-800: #1e293b;
+  --color-ink-900: #0f172a;
+  --color-ink-950: #020617;
+
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --animate-fade-in: fade-in 0.4s ease-out;
+  --animate-slide-up: slide-up 0.35s ease-out;
+  --animate-scale-in: scale-in 0.2s ease-out;
+  --animate-bounce-subtle: bounce-subtle 0.6s ease-out;
+}
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scale-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes bounce-subtle { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+html { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+body { background: var(--color-ink-50); color: var(--color-ink-900); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-ink-300); border-radius: 9999px; border: 2px solid var(--color-ink-50); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-400); }
+
+/* Dark mode: the semantic palette is re-mapped, so existing utilities adapt without per-component dark: classes. */
+.dark {
+  color-scheme: dark;
+  --color-surface: #111a2e;
+  --color-ink-50: #0b1220; --color-ink-100: #162033; --color-ink-200: #243049; --color-ink-300: #33415a; --color-ink-400: #6b7a94;
+  --color-ink-500: #93a1b8; --color-ink-600: #b1bccd; --color-ink-700: #cbd5e1; --color-ink-800: #e2e8f0; --color-ink-900: #f1f5f9; --color-ink-950: #020617;
+  --color-primary-50: #0f2747; --color-primary-100: #12335c; --color-primary-200: #1b4a82; --color-primary-600: #2b8cff; --color-primary-700: #5aa8ff;
+  --color-warning-50: #2d2208; --color-warning-100: #3a2a08; --color-warning-600: #fbbf24; --color-warning-700: #fcd34d;
+  --color-danger-50: #2d1215; --color-danger-100: #3b1519; --color-danger-700: #fca5a5;
+  --color-success-50: #0c2a1a; --color-success-700: #86efac;
+  --color-info-50: #082b33; --color-info-600: #67e8f9;
+  --color-cyan-50: #082b33; --color-cyan-100: #0b3a45; --color-cyan-600: #22d3ee; --color-cyan-700: #67e8f9;
+}
+.dark ::-webkit-scrollbar-thumb { border-color: var(--color-ink-50); }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
