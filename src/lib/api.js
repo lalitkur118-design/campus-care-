@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE = 'https://campus-care-2-ekx3.onrender.com/api';
 const TOKEN_KEY = 'campus_care_token';
 
 export function getToken() { try { return localStorage.getItem(TOKEN_KEY); } catch { return null; } }
