@@ -1,4 +1,6 @@
 import express from 'express';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
@@ -45,6 +47,9 @@ const tokenOk = (given, expected) => { const a = Buffer.from(String(given)); con
 
 export function createApp() {
   const app = express();
+  const __filename = fileURLToPath(import.meta.url);
+  const __dirname = path.dirname(__filename);
+  const frontendDist = path.resolve(__dirname, '../dist');  
   // Correlation id: honour a well-formed id from the proxy/client, otherwise create one. It is returned in X-Request-Id and stamped on every log line.
   app.use((req, res, next) => {
     const incoming = req.headers['x-request-id'];
@@ -108,6 +113,16 @@ export function createApp() {
   app.use('/api/departments', departmentRoutes);
   app.use('/api/complaints', complaintRoutes);
   app.use('/api/notifications', notificationRoutes);
+  // Serve React frontend in production
+  app.use(express.static(frontendDist));
+
+app.get(/.*/, (req, res, next) => {
+  if (req.path.startsWith('/api/')) {
+    return next();
+  }
+
+  res.sendFile(path.join(frontendDist, 'index.html'));
+});
   app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
   // eslint-disable-next-line no-unused-vars
   app.use((error, req, res, next) => {
